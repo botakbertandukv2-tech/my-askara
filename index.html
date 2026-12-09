@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050807" />
+    <meta name="description" content="Askara AI — voice assistant dikembangkan oleh Reno." />
+    <title>Askara AI</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Askara AI home"><span class="brand-mark">A</span><span>ASKARA<span class="brand-light"> AI</span></span></a>
+        <div class="top-actions"><span class="status-dot"></span><span class="status-text">ONLINE</span><button id="sound-toggle" class="icon-button" title="Aktif/nonaktifkan suara" aria-label="Aktif/nonaktifkan suara">♫</button></div>
+      </header>
+
+      <main class="stage">
+        <div class="eyebrow"><span></span> YOUR PERSONAL AI ASSISTANT</div>
+        <div id="orb-wrap" class="orb-wrap" aria-label="Animasi avatar Askara AI">
+          <canvas id="orb-canvas"></canvas>
+          <div class="orb-caption"><span class="pulse-dot"></span><span id="orb-state">ASKARA SIAP</span></div>
+        </div>
+        <h1 id="greeting">Halo, ada yang bisa<br/>Askara bantu?</h1>
+        <p class="subtitle">Teman berpikir, belajar, dan coding kamu.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Jelaskan apa yang bisa kamu bantu.">Apa yang bisa kamu bantu?</button>
+          <button class="suggestion" data-prompt="Bantu aku membuat website.">Bantu membuat website</button>
+          <button class="suggestion" data-prompt="Ajari aku coding dari dasar.">Belajar coding</button>
+        </div>
+      </main>
+
+      <section class="conversation" aria-live="polite">
+        <div id="messages" class="messages"></div>
+      </section>
+
+      <form id="chat-form" class="composer">
+        <button type="button" id="attach-btn" class="round-button subtle" aria-label="Info">＋</button>
+        <input id="prompt" autocomplete="off" placeholder="Tanyakan sesuatu kepada Askara..." aria-label="Pesan untuk Askara" />
+        <button type="button" id="mic-btn" class="round-button" aria-label="Mulai bicara">⌁</button>
+        <button type="submit" id="send-btn" class="send-button" aria-label="Kirim pesan">↑</button>
+      </form>
+      <footer>Dikembangkan oleh <strong>Reno</strong> <span>·</span> ASKARA AI</footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
