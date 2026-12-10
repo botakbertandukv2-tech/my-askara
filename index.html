@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="ASKARA AI — asisten AI general untuk membantu aktivitas dan ide sehari-hari.">
+  <title>ASKARA AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div><div class="brand-name">ASKARA<span>AI</span></div><div class="brand-caption">THINK BEYOND</div></div>
+      </div>
+      <button class="new-chat" id="newChat"><span>＋</span> Percakapan baru</button>
+      <div class="side-label">RUANG KERJA</div>
+      <button class="nav-item active"><span class="nav-icon">◷</span> Chat</button>
+      <div class="history-head"><span class="side-label">RIWAYAT</span><button id="clearHistory" title="Hapus riwayat">Hapus</button></div>
+      <div id="history" class="history-list"><div class="history-empty">Percakapanmu akan muncul di sini.</div></div>
+      <div class="sidebar-bottom">
+        <div class="profile-avatar">A</div><div class="profile-copy"><strong>ASKARA AI</strong><span>General assistant</span></div>
+        <span class="online-dot"></span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div class="top-context"><span class="status-dot"></span><span>ASKARA AI</span><span class="context-divider">/</span><span class="muted">Workspace</span></div>
+        <div class="top-actions">
+          <select id="modelSelect" aria-label="Pilih model"><option value="openai/gpt-oss-20b">Memuat model…</option></select>
+          <button class="icon-button" id="themeToggle" title="Ganti tema" aria-label="Ganti tema">◐</button>
+        </div>
+      </header>
+
+      <section class="chat-area">
+        <div class="welcome" id="welcome">
+          <div class="eyebrow"><span class="sparkle">✳</span> YOUR INTELLIGENT COMPANION</div>
+          <h1>Ide besar dimulai<br><span>dari satu pertanyaan.</span></h1>
+          <p>Ada yang ingin kamu cari tahu hari ini? ASKARA siap membantu kamu berpikir, belajar, dan menciptakan sesuatu.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Jelaskan cara kerja kecerdasan buatan dengan bahasa sederhana."><span class="suggestion-icon">✧</span><span><b>Belajar sesuatu</b><small>Jelaskan topik yang menarik</small></span><span class="arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Bantu aku membuat rencana project website dari awal."><span class="suggestion-icon">⌘</span><span><b>Mulai sebuah project</b><small>Ubah ide menjadi langkah nyata</small></span><span class="arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Berikan 5 ide kreatif untuk konten edukasi singkat."><span class="suggestion-icon">◇</span><span><b>Cari inspirasi</b><small>Temukan ide baru dan segar</small></span><span class="arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Bantu aku memahami konsep coding untuk pemula."><span class="suggestion-icon">⌘</span><span><b>Eksplorasi coding</b><small>Belajar sambil membangun</small></span><span class="arrow">↗</span></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="prompt" rows="1" placeholder="Tanyakan apa saja kepada ASKARA..." aria-label="Pesan untuk ASKARA"></textarea>
+          <div class="composer-bottom">
+            <div class="composer-hint"><span class="lock">▣</span> Percakapan dapat memiliki kesalahan. Periksa informasi penting.</div>
+            <button class="send-button" id="sendButton" type="submit"><span>Kirim</span><b>↑</b></button>
+          </div>
+        </form>
+        <div class="footer-note">ASKARA AI <span>·</span> Dibangun untuk membantu ide berkembang.</div>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
